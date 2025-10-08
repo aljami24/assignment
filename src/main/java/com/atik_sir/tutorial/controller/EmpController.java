@@ -22,4 +22,41 @@ public class EmpController {
         return employeeService.getAll();
     }
 
+
+
+    @GetMapping("/string-demo")
+    public String stringDemo() {
+        // এখানে আমরা নিজে ডাটা দিলাম (ডাটাবেজ থেকে নিলাম না)
+        String empName = "Afzal";
+        String empPhone = "01711xxxxx";
+        String empDept = "IT";
+        String empAddress = "Dhaka";
+
+        // String Literal
+        String title = "Employee Details:";
+
+        // সাধারণ String (immutable)
+        String nameInfo = "Name is " + empName;
+
+        // StringBuffer (mutable + thread safe)
+        StringBuffer employeeInfo = new StringBuffer();
+        employeeInfo
+                .append("Name: ").append(empName)
+                .append(", Phone: ").append(empPhone)
+                .append(", Department: ").append(empDept)
+                .append(", Address: ").append(empAddress);
+
+        // StringBuilder (mutable + fast, not thread safe)
+        StringBuilder builder = new StringBuilder();
+        builder.append("Phone: ").append(empPhone)
+                .append(", Address: ").append(empAddress);
+
+        // সব একসাথে return করা হলো
+        return title + "\n"
+                + nameInfo + "\n"
+                + employeeInfo.toString() + "\n"
+                + builder.toString();
+    }
+
+
 }
